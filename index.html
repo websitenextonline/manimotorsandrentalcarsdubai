@@ -1238,6 +1238,38 @@ body.falak-static #page-content #content .mrate-heading{text-align:center}
 body.falak-static #page-content #content .mani-open-list > .fx-intro{margin-inline:auto}
 body.falak-static #page-content #content .mani-open-list > .fx-kicker{display:block}
 </style>
+<style id="mani-dark-contrast-fixes">
+/* Darken page surfaces, not photos or branding. */
+html[data-mani-theme="dark"] body.falak-static #page-content #content.falak-inner{
+ background:var(--dm-bg)!important;color:var(--dm-text)!important;
+}
+html[data-mani-theme="dark"] body.falak-static #page-content #content :is(.fx-intro,.fx-card-body p,.mani-photo-credit){
+ color:var(--dm-copy)!important;-webkit-text-fill-color:currentColor!important;
+}
+html[data-mani-theme="dark"] body.falak-static.falak-premium .ff-fleet .ff-info h3.ff-model{
+ color:var(--dm-text)!important;-webkit-text-fill-color:currentColor!important;
+}
+html[data-mani-theme="dark"] body.falak-static .elementor :is(
+ .elementor-element-1a69456a,.elementor-element-1fc48ffd,.elementor-element-18b8f43d,
+ .elementor-element-399344f5,.fx-photo-panel
+){
+ background-color:var(--dm-panel)!important;border-color:var(--dm-border)!important;
+}
+html[data-mani-theme="dark"] body.falak-static .elementor :is(
+ .elementor-element-1a69456a,.elementor-element-1fc48ffd,.elementor-element-18b8f43d,.elementor-element-399344f5
+) .elementor-icon-box-description{
+ color:var(--dm-copy)!important;-webkit-text-fill-color:currentColor!important;
+}
+html[data-mani-theme="dark"] body.falak-static .mx-callout{
+ background:#211b15f5;border-radius:5px;box-shadow:0 0 0 6px #211b15f5;
+}
+html[data-mani-theme="dark"] body.falak-static .mx-callout h3{
+ color:var(--dm-text)!important;-webkit-text-fill-color:currentColor!important;
+}
+html[data-mani-theme="dark"] body.falak-static .mx-callout p{
+ color:var(--dm-copy)!important;-webkit-text-fill-color:currentColor!important;
+}
+</style>
 </head>
 <body><div class="mfw" data-mfw>
  <button class="mfw-main" type="button" aria-label="Contact MANI First Class" aria-expanded="false" aria-controls="mfw-options">
