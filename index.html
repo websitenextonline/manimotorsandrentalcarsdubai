@@ -1159,6 +1159,18 @@ body.falak-static #page-content #content:has(>.mao) > .fx-box{width:min(1320px,c
  body.fh-home .fg-story.fg-why > :is(.fg-why-head,.fg-benefits){width:100%;max-width:none;margin-inline:0}
 }
 </style>
+<style id="mani-services-hero-style">
+.mao.mao-services{margin-bottom:clamp(18px,3.2vw,42px)}
+body .mao.mao-services .mao-hero h1{font-size:clamp(43px,5.45vw,82px);max-width:13ch}
+.mao-services .mao-hero-photo img{object-position:27% 54%}
+body.falak-static #page-content #content:has(>.mao-services) > .fx-box{width:min(1320px,calc(100% - 2 * clamp(24px,5vw,76px)));margin-inline:auto;box-sizing:border-box}
+#mani-services-list{scroll-margin-top:92px}
+@media(max-width:760px){
+ body .mao.mao-services .mao-hero h1{font-size:clamp(37px,9vw,60px);max-width:15ch}
+ body.falak-static #page-content #content:has(>.mao-services) > .fx-box{width:calc(100% - 2 * var(--mani-mobile-gutter))}
+ #mani-services-list{scroll-margin-top:74px}
+}
+</style>
 </head>
 <body><div class="mfw" data-mfw>
  <button class="mfw-main" type="button" aria-label="Contact MANI First Class" aria-expanded="false" aria-controls="mfw-options">
@@ -1330,6 +1342,19 @@ body.falak-static #page-content #content:has(>.mao) > .fx-box{width:min(1320px,c
    <iframe id="mct-map-frame" title="Map of the Dubai service area" referrerpolicy="no-referrer" hidden></iframe>
   </div>
   <a class="mct-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Dubai%2C%20UAE" target="_blank" rel="noopener noreferrer">Open Dubai in Google Maps ↗</a>
+ </section>
+</div></template>
+
+<template id="mani-services-hero-template"><div class="mao mao-services">
+ <section class="mao-hero" aria-labelledby="mani-services-title">
+  <div class="mao-hero-copy">
+   <nav class="mao-crumb" aria-label="Breadcrumb"><a href="#home">Home</a><span aria-hidden="true">/</span><span aria-current="page">Our Services</span></nav>
+   <p class="mao-kicker">MANI FIRST CLASS CHAUFFEUR AND TOURISM</p>
+   <h1 id="mani-services-title">Chauffeur services <em>in Dubai.</em></h1>
+   <p>Book an airport pickup, an hourly chauffeur or a vehicle for a full day around Dubai.</p>
+   <div class="mao-actions"><a class="fx-btn mao-cta" href="#services?anchor=mani-services-list">Explore services</a><a class="mao-text-link" href="#contact-us">Plan your ride</a></div>
+  </div>
+  <figure class="mao-hero-photo"><img src="__falak_asset_f112__" alt="Chauffeur greeting a passenger with luggage beside a black sedan" fetchpriority="high" decoding="async"><figcaption>PRIVATE CHAUFFEUR</figcaption></figure>
  </section>
 </div></template>
 
@@ -2032,6 +2057,17 @@ function render(){
       holder.innerHTML=resolve(template.innerHTML);
       slot.replaceChildren(holder.content);
       slot.setAttribute('aria-labelledby','mrate-title');
+    }
+  }
+
+  if(pageNow==='services'){
+    const main=content.querySelector('#content');
+    const old=main?.querySelector(':scope > .fx-crumb');
+    if(old){
+      const module=document.createElement('template');
+      module.innerHTML=resolve(document.getElementById('mani-services-hero-template').innerHTML);
+      old.replaceWith(module.content);
+      main.querySelector(':scope > .fx-box')?.setAttribute('id','mani-services-list');
     }
   }
 
