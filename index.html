@@ -1213,6 +1213,21 @@ body.falak-static .fh-navbar.fh-solid,html[data-mani-theme=dark] body.falak-stat
 body.falak-static #page-content #content > :is(.mao,.mct,.fx-crumb){margin-block-start:clamp(10px,1vw,15px)}
 body.falak-static #page-content #content.md-contact:has(>.mct){padding-block-start:0}
 </style>
+<style id="mani-icon-only-socials">
+body.falak-static .mn-social{
+  display:flex;align-items:center;flex-wrap:wrap;gap:9px;
+}
+body.falak-static .mn-social a.mn-social-link{
+  position:relative;display:inline-grid;place-items:center;flex:0 0 44px;
+  width:44px;height:44px;min-width:44px;min-height:44px;aspect-ratio:1;
+  padding:0!important;gap:0;border:1px solid #e2cfaa;border-radius:50%!important;
+  background:#fffaf1!important;box-sizing:border-box;
+}
+body.falak-static .mn-social a.mn-social-link > span{display:none!important}
+body.falak-static .mn-social a.mn-social-link > svg{display:block;width:21px!important;height:21px!important}
+body.falak-static .mn-social a.mn-social-link:hover{border-color:#b48a4b;background:#fff0d3!important}
+body.falak-static .mn-social a.mn-social-link:focus-visible{outline:2px solid #caa46b!important;outline-offset:3px!important}
+</style>
 </head>
 <body><div class="mfw" data-mfw>
  <button class="mfw-main" type="button" aria-label="Contact MANI First Class" aria-expanded="false" aria-controls="mfw-options">
