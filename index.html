@@ -860,7 +860,17 @@ body .mgal-grid .ft-photo-nav button:hover{background:#ebd2a5}
 .mgal-grid .ft-photo-count{font-size:clamp(.48rem,1vw,.72rem);padding:3px clamp(2px,.65vw,8px);white-space:nowrap}
 .mgal-grid .ft-frame :is(button,a):focus-visible{outline:2px solid #f9e6bb;outline-offset:-2px}
 .mgal-rates{margin-top:clamp(12px,2vw,20px)}
-@media(max-width:540px){body .mgal-box{padding-inline:9px}.mgal-grid .ft-body{min-height:58px}}
+@media(max-width:650px){
+ body .mgal-box{padding-inline:clamp(8px,2.25vw,14px)}
+ .mgal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2.6vw,15px)}
+ .mgal-grid .ft-frame{aspect-ratio:1.26}
+ .mgal-grid .ft-body{min-height:66px;padding:9px 8px;gap:4px}
+ body .mgal-grid .ft-body h3{font-size:clamp(.79rem,3.5vw,1rem);line-height:1.22;overflow-wrap:break-word}
+ body .mgal-grid .ft-body p{font-size:clamp(.71rem,3vw,.84rem);line-height:1.27}
+ .mgal-grid .ft-photo-nav{inset:auto 4px 4px;gap:2px}
+ body .mgal-grid .ft-photo-nav button{width:clamp(32px,8.5vw,42px);height:clamp(32px,8.5vw,42px);font-size:1.1rem}
+ .mgal-grid .ft-photo-count{font-size:.58rem;padding:3px 4px}
+}
 </style>
 <style id="mani-unified-menu">
 /* Shared mobile drawer: light panel, vertical page links and a gold contact CTA. */
@@ -1093,9 +1103,9 @@ body.falak-static.falak-static .ft-collection .ft-pagination button{
   }
 }
 @media(max-width:370px){
-  body.fh-home .fh-navbar .fh-nav-inner{width:calc(100% - 14px);gap:5px;grid-template-columns:auto minmax(0,1fr) auto auto}
-  body.fh-home .fh-navbar .fh-logo img{width:42px!important;height:42px!important}
-  body.fh-home.falak-static.falak-static .fh-navbar .fh-nav-inner :is(.fh-toggle,.fh-contact){padding-inline:8px!important;font-size:.75rem!important;min-height:39px;gap:5px}
+  body:is(.fh-home,:has(.mao-cars-gallery)) .fh-navbar .fh-nav-inner{width:calc(100% - 14px);gap:5px;grid-template-columns:auto minmax(0,1fr) auto auto}
+  body:is(.fh-home,:has(.mao-cars-gallery)) .fh-navbar .fh-logo img{width:42px!important;height:42px!important}
+  body.falak-static.falak-static:is(.fh-home,:has(.mao-cars-gallery)) .fh-navbar .fh-nav-inner :is(.fh-toggle,.fh-contact){padding-inline:8px!important;font-size:.75rem!important;min-height:39px;gap:5px}
 }
 @media(max-width:700px) and (prefers-reduced-motion:reduce){
   body.fh-home .fs-hero{height:auto;--phone-actions:66px}
