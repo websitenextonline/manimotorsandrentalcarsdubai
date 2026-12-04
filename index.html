@@ -1027,6 +1027,74 @@ body.falak-static.falak-static .ft-collection .ft-pagination button{
   }
 }
 </style>
+<style id="mani-mobile-hero-fit">
+@media(max-width:700px){
+  body.fh-home .fs-hero{
+    --phone-video:min(56.25vw,39svh);
+    --phone-copy:clamp(112px,31vw,142px);
+    --phone-actions:91px;
+    --phone-pin:calc(var(--phone-video) + var(--phone-copy) + var(--phone-actions));
+    height:calc(var(--phone-pin) + min(38svh,300px));
+  }
+  body.fh-home .fs-pin{
+    height:var(--phone-pin);
+    background:linear-gradient(160deg,#182023,#0d1214 80%);
+  }
+  body.fh-home :is(.fs-image,.fs-pin>video){
+    inset:0 0 auto;
+    height:var(--phone-video);
+    object-fit:contain;
+    object-position:center;
+  }
+  body.fh-home .fs-shade{
+    height:calc(var(--phone-video) + 1px);
+    background:linear-gradient(180deg,#0a1014b0 0%,#0c13162a 32%,transparent 59%,#141c1f28 86%,#182023 100%);
+  }
+  body.fh-home :is(.fp-hero-copy,.fp-film-note){
+    inset:var(--phone-video) clamp(14px,4vw,28px) var(--phone-actions);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    max-width:none;text-align:center;transform:none;
+  }
+  body.fh-home .fp-hero-copy{opacity:clamp(0,calc(1 - var(--outro,0)*2.5),1)}
+  body.fh-home .fp-hero-copy .mh-brand-line{font-size:clamp(9px,2.65vw,12px);margin:0 0 8px}
+  body.fh-home.falak-premium .fp-hero-copy .mh-main-title{
+    max-width:18ch;font-size:clamp(29px,9.1vw,48px);line-height:1.02;
+  }
+  body.fh-home .fp-hero-copy::after{margin-top:12px;width:52px;transform-origin:center}
+  body.fh-home .fp-film-note{
+    font-size:clamp(23px,7vw,38px);line-height:1.07;text-wrap:balance;
+    opacity:clamp(0,calc((var(--outro,0) - .36)*1.65),1);
+  }
+  body.fh-home .fs-bottom{
+    inset:auto clamp(14px,4vw,28px) 14px;
+    display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;gap:9px 10px;
+  }
+  body.fh-home .fs-bottom .fs-contact{margin-left:0;grid-column:2;grid-row:1}
+  body.fh-home .fs-bottom .fs-skip{grid-column:1;grid-row:1}
+  body.fh-home .fs-bottom .fs-hint{
+    display:block;grid-column:1/-1;grid-row:2;margin:0;opacity:.82;
+    text-align:center;font-size:.67rem;letter-spacing:.09em;
+  }
+  body.fh-home .fs-bottom .fs-hint::after{
+    content:"";display:block;width:94px;height:2px;margin:5px auto 0;border-radius:2px;
+    background:linear-gradient(90deg,#e6cfa7 calc(var(--mani-phone-video-progress,0)*100%),#fff3 0);
+  }
+  body.fh-home.falak-static .fs-bottom :is(.fs-contact,.fs-skip){
+    min-height:44px;padding-inline:clamp(13px,4vw,21px)!important;
+    font-size:clamp(.76rem,3.4vw,.89rem);white-space:nowrap;
+  }
+}
+@media(max-width:370px){
+  body.fh-home .fh-navbar .fh-nav-inner{width:calc(100% - 14px);gap:5px;grid-template-columns:auto minmax(0,1fr) auto auto}
+  body.fh-home .fh-navbar .fh-logo img{width:42px!important;height:42px!important}
+  body.fh-home.falak-static.falak-static .fh-navbar .fh-nav-inner :is(.fh-toggle,.fh-contact){padding-inline:8px!important;font-size:.75rem!important;min-height:39px;gap:5px}
+}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){
+  body.fh-home .fs-hero{height:auto;--phone-actions:66px}
+  body.fh-home .fs-skip,body.fh-home .fs-bottom .fs-hint{display:none}
+  body.fh-home .fs-bottom .fs-contact{grid-column:1/-1}
+}
+</style>
 </head>
 <body><div class="mfw" data-mfw>
  <button class="mfw-main" type="button" aria-label="Contact MANI First Class" aria-expanded="false" aria-controls="mfw-options">
@@ -1385,6 +1453,7 @@ function mountFalakVideo(route){
     const progress=reduce.matches?0:clamp(-section.getBoundingClientRect().top/travel);
     const ease=n=>{n=clamp(n);return n*n*(3-2*n);};
     const intro=1-ease((progress-.045)/.29);
+    section.style.setProperty('--mani-phone-video-progress',progress.toFixed(3));
     section.style.setProperty('--intro',intro.toFixed(3));
     section.style.setProperty('--intro-y',(-18*(1-intro)).toFixed(1)+'px');
     section.style.setProperty('--outro',ease((progress-.70)/.21).toFixed(3));
