@@ -2233,6 +2233,8 @@ function render(){
    if(old){
     const module=document.createElement('template');
     module.innerHTML=resolve(document.getElementById('mani-about-template').innerHTML);
+    const legacyTeam=[...main.querySelectorAll(':scope > .fx-box')].find(section=>section.querySelector(':scope > .fx-kicker')?.textContent.trim()==='Our Team' && section.querySelector(':scope > .fx-grid > .fx-person'));
+    legacyTeam?.remove();
     old.replaceWith(module.content);
     main.querySelector(':scope > .fx-crumb')?.remove();
    }
