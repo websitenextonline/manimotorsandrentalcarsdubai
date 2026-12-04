@@ -2191,6 +2191,10 @@ function render(){
   document.querySelector('body > .fx-lightbox')?.remove();
   content.querySelector('.ft-collection')?._disconnect?.();
   content.innerHTML=resolve(data.body);
+  for(const banner of content.querySelectorAll('#content .fx-cta')){
+    const heading=banner.querySelector('h2,h3')?.textContent.trim();
+    if(heading==='Ready to plan your trip?')banner.remove();
+  }
   document.title=data.title;
   pageNow=slug||'home';
   mountFalakVideo(pageNow);
