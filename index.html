@@ -990,6 +990,43 @@ body .mf-bottom .mf-credit a span{margin-left:4px;font-size:.9em}
 @media(max-width:650px){body .mf-bottom .mf-credit a{padding-block:7px}}
 </style>
 <style>body .mf-bottom .mf-credit{vertical-align:baseline;margin-inline-start:4px}</style>
+<style id="mani-featured-fleet-spacing">
+body.falak-premium .ft-collection{
+  padding:clamp(24px,4.2vw,58px) clamp(14px,3.2vw,44px);
+  margin:clamp(16px,3vw,42px) auto;
+  min-width:0;
+  border-radius:clamp(16px,2vw,25px);
+}
+body.falak-premium .ft-collection .ft-heading{
+  max-width:760px;
+  margin:0 auto clamp(18px,2.6vw,34px);
+  text-align:center;
+}
+body.falak-premium .ft-collection .ft-heading .ft-note{
+  max-width:50ch;
+  margin:clamp(9px,1.1vw,14px) auto 0;
+  line-height:1.55;
+  text-wrap:pretty;
+}
+.ft-collection .ft-body{text-align:center;justify-content:center;flex:1}
+.ft-collection .ft-pagination{margin-top:clamp(8px,1.4vw,17px)}
+body.falak-static.falak-static .ft-collection .ft-pagination button{
+  min-height:44px;padding:8px 14px;border-radius:999px!important;
+}
+.ft-pagination .ft-page-icon{display:none}
+@media(max-width:520px){
+  body.falak-premium .ft-collection{padding:23px clamp(14px,4.2vw,19px) 20px}
+  .ft-collection .ft-pagination{gap:12px}
+  body.falak-static.falak-static .ft-collection .ft-pagination button{
+    display:grid;place-items:center;position:relative;min-width:44px;padding:0;
+  }
+  .ft-pagination .ft-page-icon{display:inline;font-size:1.5rem;font-weight:500;line-height:1}
+  .ft-pagination .ft-page-label{
+    position:absolute;width:1px;height:1px;padding:0;overflow:hidden;
+    clip-path:inset(50%);white-space:nowrap;
+  }
+}
+</style>
 </head>
 <body><div class="mfw" data-mfw>
  <button class="mfw-main" type="button" aria-label="Contact MANI First Class" aria-expanded="false" aria-controls="mfw-options">
@@ -1099,7 +1136,7 @@ body .mf-bottom .mf-credit a span{margin-left:4px;font-size:.9em}
  <header class="ft-heading"><p>FEATURED FLEET</p><h2 id="ft-title">Handpicked Vehicles Just for You</h2><p class="ft-note">Explore a few favourites from our chauffeur and rental fleet.</p></header>
  <div class="ft-track" id="ft-vehicles" role="group" aria-label="Top-rated vehicle cards" tabindex="0"></div>
  <div class="ft-pagination" aria-label="Browse top-rated vehicles">
-  <button class="ft-back" type="button" aria-controls="ft-vehicles">Previous vehicles</button><span class="ft-position"></span><button class="ft-forward" type="button" aria-controls="ft-vehicles">Next vehicles</button>
+  <button class="ft-back" type="button" aria-controls="ft-vehicles"><span class="ft-page-icon" aria-hidden="true">‹</span><span class="ft-page-label">Previous vehicles</span></button><span class="ft-position"></span><button class="ft-forward" type="button" aria-controls="ft-vehicles"><span class="ft-page-icon" aria-hidden="true">›</span><span class="ft-page-label">Next vehicles</span></button>
  </div>
 </section>
 </template><template id="fg-about-template"><section class="fg-story fg-about" aria-labelledby="fg-about-title">
